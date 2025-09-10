@@ -1,5 +1,4 @@
 import { Entity, Index, Property } from "@mikro-orm/core";
-
 import { CustomBaseEntity } from "./CustomBaseEntity";
 
 @Entity()
@@ -12,11 +11,6 @@ export class Appointment extends CustomBaseEntity {
     @Property()
     startTime!: Date;
 
-    // duration in minutes (usually equal to slot duration * numberOfSlotsBooked)
     @Property()
     duration!: number;
-
-    // how many slots this appointment uses (1..maxSlotsPerAppointment)
-    @Property()
-    slotsBooked!: number;
 }

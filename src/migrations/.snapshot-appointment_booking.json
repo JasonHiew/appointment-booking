@@ -64,15 +64,6 @@
           "primary": false,
           "nullable": false,
           "mappedType": "integer"
-        },
-        "slots_booked": {
-          "name": "slots_booked",
-          "type": "int",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "mappedType": "integer"
         }
       },
       "name": "appointment",
@@ -134,30 +125,17 @@
           "default": "1",
           "mappedType": "integer"
         },
-        "open_time": {
-          "name": "open_time",
-          "type": "varchar(255)",
+        "working_hours": {
+          "name": "working_hours",
+          "type": "jsonb",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "length": 255,
-          "default": "'09:00'",
-          "mappedType": "string"
+          "mappedType": "json"
         },
-        "close_time": {
-          "name": "close_time",
-          "type": "varchar(255)",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": false,
-          "length": 255,
-          "default": "'18:00'",
-          "mappedType": "string"
-        },
-        "working_days": {
-          "name": "working_days",
+        "breaks": {
+          "name": "breaks",
           "type": "jsonb",
           "unsigned": false,
           "autoincrement": false,
@@ -171,16 +149,7 @@
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
-          "nullable": true,
-          "mappedType": "json"
-        },
-        "breaks": {
-          "name": "breaks",
-          "type": "jsonb",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
+          "nullable": false,
           "mappedType": "json"
         }
       },

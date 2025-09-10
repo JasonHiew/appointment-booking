@@ -28,6 +28,11 @@ export class AppointmentController {
         return this.appointmentService.deleteAppointment(deleteAppointmentDto);
     }
 
+    @Delete('all')
+    async deleteAllAppointments() {
+        return this.appointmentService.deleteAllAppointments();
+    }
+
     // #region Appointment config
     @Get('config')
     async getConfig() {
