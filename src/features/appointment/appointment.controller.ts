@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Post, Query } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Post, Put, Query } from "@nestjs/common";
 import { AppointmentService } from "./appointment.service";
 import { CreateAppointmentDto, DeleteAppointmentDto, ListAvailableSlotsDto, UpdateAppointmentConfigDto } from "./dto";
 
@@ -39,7 +39,7 @@ export class AppointmentController {
         return this.appointmentService.getConfig();
     }
 
-    @Post('config')
+    @Put('config')
     async updateConfig(@Body() updateAppointmentConfigDto: UpdateAppointmentConfigDto) {
         return this.appointmentService.updateConfig(updateAppointmentConfigDto);
     }
