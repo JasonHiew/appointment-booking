@@ -39,7 +39,7 @@ const DEFAULT_APPOINTMENT_CONFIG = {
         { day: 'Tuesday', start: '12:00', end: '13:00' },
         { day: 'Wednesday', start: '12:00', end: '13:00' },
         { day: 'Thursday', start: '12:00', end: '13:00' },
-        { day: 'Friday', start: '10:00', end: '10:30' },
+        { day: 'Friday', start: '12:00', end: '13:00' },
     ],
     holidays: ['2025-01-01', '2025-12-25'],
 };
@@ -326,11 +326,6 @@ export class AppointmentService {
         const slotDuration = config.slotDurationMinutes;
         const appointmentDuration = duration * slotDuration;
         const endTime = startTime.plus({ minutes: appointmentDuration });
-
-        // Check if appointment extends beyond working hours
-        if (endTime > workdayEnd) {
-            throw new BadRequestException('Appointment extends beyond working hours');
-        }
 
         // 3. Check for breaks
         const breaks = config.breaks.filter((b) => b.day === dayName);
